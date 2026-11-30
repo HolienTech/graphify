@@ -1,0 +1,38 @@
+name: auto-merge
+
+# Mechanical PR tier: minor/patch dependabot GROUP bumps and allowlisted
+# `mechanical`-labelled PRs merge themselves when CI is green. Everything
+# else (majors, individual bumps, multi-*, security-labelled, features)
+# still needs the owner or the security lane. Fail-closed: any doubt = skip.
+# Deploys are untouched - merged main rides the nightly release train.
+
+on:
+  schedule:
+    - cron: '11 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Classify and log only - do not merge'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: [self-hosted, pve]
+    steps:
+      - uses: actions/checkout@v7
+      - name: sweep mechanical PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
+        run: python3 .github/scripts/automerge.py
