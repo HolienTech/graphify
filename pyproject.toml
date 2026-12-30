@@ -9,7 +9,7 @@ description = "AI coding assistant skill (Claude Code, CodeBuddy, Codex, OpenCod
 readme = "README.md"
 license = { file = "LICENSE" }
 keywords = ["claude", "claude-code", "codex", "opencode", "kilo", "cursor", "gemini", "aider", "kiro", "pi", "devin", "knowledge-graph", "rag", "graphrag", "obsidian", "community-detection", "tree-sitter", "leiden", "llm"]
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "networkx>=3.4",
     "numpy>=1.21",
